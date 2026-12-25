@@ -46,7 +46,7 @@ Use Check for updates or download the latest version from [Releases](https://git
 
 Close the launcher before replacing the executable. Server files and saves are unaffected.
 
-## Building
+## Building (For contributors)
 
 Requires Lazarus trunk, Free Pascal, LCL and the `LazDarkRuntime` and `LazDarkDsgn` packages.
 
