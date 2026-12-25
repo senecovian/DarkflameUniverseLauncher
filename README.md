@@ -8,7 +8,7 @@ Launcher for running LEGO Universe locally using [DarkflameServer](https://githu
 
 1. Download the executable from [Releases](https://github.com/Senecovian/DarkflameUniverseLauncher/releases).
 2. Run `DarkflameUniverseLauncher.exe` and select the game folder containing `legouniverse.exe` and `res`. The folder must be writable.
-3. Click Play. On first run, the launcher downloads [DarkflameServer v3.4.0](https://github.com/DarkflameUniverse/DarkflameServer/releases/tag/v3.4.0), checks its SHA-256 checksum and installs it under `DarkflameSolo` in the game folder.
+3. Click Play.
 4. Create an account when prompted and use it to log into the game.
 
 Keep the launcher open while playing. By default the server stops when the game closes. Wait for it to finish saving before shutting down.
