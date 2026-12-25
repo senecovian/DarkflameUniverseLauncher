@@ -1,0 +1,687 @@
+object MainForm: TMainForm
+  Left = 0
+  Height = 398
+  Top = 0
+  Width = 600
+  ActiveControl = PlayerList
+  BorderIcons = [biSystemMenu, biMinimize]
+  Caption = 'Darkflame Universe Launcher'
+  ClientHeight = 398
+  ClientWidth = 600
+  Position = poScreenCenter
+  LCLVersion = '5.0.2.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object Pages: TPageControl
+    Left = 10
+    Height = 355
+    Top = 10
+    Width = 580
+    ActivePage = HomeTab
+    Align = alClient
+    BorderSpacing.Left = 10
+    BorderSpacing.Top = 10
+    BorderSpacing.Right = 10
+    BorderSpacing.Bottom = 10
+    TabIndex = 0
+    TabOrder = 1
+    object HomeTab: TTabSheet
+      Caption = 'Play'
+      ClientHeight = 327
+      ClientWidth = 572
+      object PlayerList: TListView
+        Left = 12
+        Height = 167
+        Top = 12
+        Width = 548
+        Align = alClient
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 12
+        BorderSpacing.Right = 12
+        Columns = <        
+          item
+            Caption = 'Player'
+            Width = 130
+          end        
+          item
+            Caption = 'Characters'
+            Width = 231
+          end        
+          item
+            Caption = 'Last played'
+            Width = 120
+          end        
+          item
+            Caption = 'Admin'
+            Width = 60
+          end>
+        HideSelection = False
+        ReadOnly = True
+        RowSelect = True
+        TabOrder = 0
+        ViewStyle = vsReport
+        OnClick = PlayerListClick
+        OnSelectItem = PlayerListSelectItem
+      end
+      object EditPanel: TPanel
+        Left = 12
+        Height = 25
+        Top = 187
+        Width = 548
+        Align = alBottom
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 8
+        BorderSpacing.Right = 12
+        BevelOuter = bvNone
+        ChildSizing.HorizontalSpacing = 8
+        ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+        ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 4
+        ClientHeight = 25
+        ClientWidth = 548
+        TabOrder = 1
+        object AccountButton: TButton
+          Left = 0
+          Height = 25
+          Top = 0
+          Width = 120
+          Caption = 'New player...'
+          TabOrder = 0
+          OnClick = AccountClick
+        end
+        object PasswordButton: TButton
+          Left = 128
+          Height = 25
+          Top = 0
+          Width = 156
+          Caption = 'Change password...'
+          TabOrder = 1
+          OnClick = PasswordClick
+        end
+        object AdminButton: TButton
+          Left = 292
+          Height = 25
+          Top = 0
+          Width = 118
+          Caption = 'Make admin'
+          TabOrder = 2
+          OnClick = AdminClick
+        end
+        object DeleteButton: TButton
+          Left = 418
+          Height = 25
+          Top = 0
+          Width = 130
+          Caption = 'Delete player...'
+          TabOrder = 3
+          OnClick = DeleteClick
+        end
+      end
+      object Guide: TLabel
+        Left = 12
+        Height = 15
+        Top = 222
+        Width = 548
+        Align = alBottom
+        Alignment = taCenter
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Caption = 'Choose the folder containing legouniverse.exe.'
+        WordWrap = True
+      end
+      object Progress: TProgressBar
+        Left = 12
+        Height = 6
+        Top = 247
+        Width = 548
+        Align = alBottom
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Style = pbstMarquee
+        TabOrder = 2
+      end
+      object PlayPanel: TPanel
+        Left = 12
+        Height = 52
+        Top = 263
+        Width = 548
+        Align = alBottom
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        BorderSpacing.Bottom = 12
+        BevelOuter = bvNone
+        ClientHeight = 52
+        ClientWidth = 548
+        TabOrder = 3
+        object StopButton: TButton
+          Left = 398
+          Height = 52
+          Top = 0
+          Width = 150
+          Align = alRight
+          BorderSpacing.Left = 8
+          Caption = 'Stop server'
+          TabOrder = 1
+          OnClick = StopClick
+        end
+        object PlayButton: TButton
+          Left = 0
+          Height = 52
+          Top = 0
+          Width = 390
+          Align = alClient
+          Caption = '&Play'
+          Font.Height = -20
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          OnClick = PlayClick
+        end
+      end
+    end
+    object SavesTab: TTabSheet
+      Caption = 'Saves'
+      ClientHeight = 327
+      ClientWidth = 572
+      object BackupList: TListView
+        Left = 12
+        Height = 239
+        Top = 12
+        Width = 548
+        Align = alClient
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 12
+        BorderSpacing.Right = 12
+        Columns = <        
+          item
+            Caption = 'Backup'
+            Width = 150
+          end        
+          item
+            Caption = 'Made'
+            Width = 379
+          end>
+        HideSelection = False
+        ReadOnly = True
+        RowSelect = True
+        TabOrder = 0
+        ViewStyle = vsReport
+        OnSelectItem = BackupListSelectItem
+      end
+      object BackupCheck: TCheckBox
+        Left = 12
+        Height = 19
+        Top = 261
+        Width = 548
+        Align = alBottom
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Caption = 'Back up before each session and keep the last 10'
+        TabOrder = 1
+      end
+      object SavesPanel: TPanel
+        Left = 12
+        Height = 25
+        Top = 290
+        Width = 548
+        Align = alBottom
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        BorderSpacing.Bottom = 12
+        BevelOuter = bvNone
+        ChildSizing.HorizontalSpacing = 8
+        ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+        ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 3
+        ClientHeight = 25
+        ClientWidth = 548
+        TabOrder = 2
+        object BackupButton: TButton
+          Left = 0
+          Height = 25
+          Top = 0
+          Width = 170
+          Caption = 'Back up now'
+          TabOrder = 0
+          OnClick = BackupClick
+        end
+        object SavesButton: TButton
+          Left = 178
+          Height = 25
+          Top = 0
+          Width = 197
+          Caption = 'Restore selected...'
+          TabOrder = 1
+          OnClick = SavesClick
+        end
+        object BackupsFolderButton: TButton
+          Left = 383
+          Height = 25
+          Top = 0
+          Width = 165
+          Caption = 'Open folder'
+          TabOrder = 2
+          OnClick = BackupsFolderClick
+        end
+      end
+    end
+    object SettingsTab: TTabSheet
+      Caption = 'Settings'
+      ClientHeight = 327
+      ClientWidth = 572
+      object GameGroup: TGroupBox
+        Left = 12
+        Height = 103
+        Top = 10
+        Width = 548
+        Align = alTop
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Caption = 'Game folder'
+        ClientHeight = 83
+        ClientWidth = 544
+        TabOrder = 0
+        object FolderPanel: TPanel
+          Left = 10
+          Height = 32
+          Top = 8
+          Width = 524
+          Align = alTop
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          BorderSpacing.Bottom = 10
+          BevelOuter = bvNone
+          ClientHeight = 32
+          ClientWidth = 524
+          TabOrder = 0
+          object BrowseButton: TButton
+            Left = 424
+            Height = 32
+            Top = 0
+            Width = 100
+            Align = alRight
+            BorderSpacing.Left = 8
+            Caption = 'Browse...'
+            TabOrder = 1
+            OnClick = BrowseClick
+          end
+          object FolderEdit: TEdit
+            AnchorSideLeft.Control = FolderPanel
+            AnchorSideTop.Control = FolderPanel
+            AnchorSideTop.Side = asrCenter
+            AnchorSideRight.Control = BrowseButton
+            Left = 0
+            Height = 23
+            Top = 5
+            Width = 416
+            Anchors = [akTop, akLeft, akRight]
+            ReadOnly = True
+            TabOrder = 0
+          end
+        end
+        object WinePanel: TPanel
+          Left = 10
+          Height = 23
+          Top = 50
+          Width = 524
+          Align = alTop
+          AutoSize = True
+          BorderSpacing.Left = 10
+          BorderSpacing.Right = 10
+          BorderSpacing.Bottom = 10
+          BevelOuter = bvNone
+          ClientHeight = 23
+          ClientWidth = 524
+          TabOrder = 1
+          object WineLabel: TLabel
+            Left = 0
+            Height = 23
+            Top = 0
+            Width = 86
+            Align = alLeft
+            Caption = 'Wine executable'
+            Layout = tlCenter
+          end
+          object WineEdit: TEdit
+            Left = 96
+            Height = 23
+            Top = 0
+            Width = 428
+            Align = alClient
+            BorderSpacing.Left = 10
+            TabOrder = 0
+          end
+        end
+      end
+      object ConnectionGroup: TGroupBox
+        Left = 12
+        Height = 88
+        Top = 123
+        Width = 548
+        Align = alTop
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Caption = 'Connection'
+        ClientHeight = 68
+        ClientWidth = 544
+        TabOrder = 1
+        object VersionCheck: TCheckBox
+          Left = 10
+          Height = 19
+          Top = 8
+          Width = 524
+          Align = alTop
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          Caption = 'Use network version 171023 (for Darkflame-compatible clients)'
+          TabOrder = 0
+        end
+        object MTUPanel: TPanel
+          Left = 10
+          Height = 23
+          Top = 35
+          Width = 524
+          Align = alTop
+          AutoSize = True
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          BorderSpacing.Bottom = 10
+          BevelOuter = bvNone
+          ClientHeight = 23
+          ClientWidth = 524
+          TabOrder = 1
+          object MTULabel: TLabel
+            Left = 0
+            Height = 23
+            Top = 0
+            Width = 94
+            Align = alLeft
+            Caption = 'Packet size (MTU)'
+            Layout = tlCenter
+          end
+          object MTUEdit: TSpinEdit
+            Left = 104
+            Height = 23
+            Top = 0
+            Width = 80
+            Align = alLeft
+            BorderSpacing.Left = 10
+            MaxValue = 1492
+            MinValue = 512
+            TabOrder = 0
+            Value = 1228
+          end
+          object MTUTip: TLabel
+            Left = 194
+            Height = 23
+            Top = 0
+            Width = 238
+            Align = alLeft
+            BorderSpacing.Left = 10
+            Caption = 'Default 1228. Lower it if loading stops at 55%.'
+            Layout = tlCenter
+          end
+        end
+      end
+      object ServerGroup: TGroupBox
+        Left = 12
+        Height = 117
+        Top = 221
+        Width = 548
+        Align = alTop
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        Caption = 'Server'
+        ClientHeight = 97
+        ClientWidth = 544
+        TabOrder = 2
+        object AutoCheck: TCheckBox
+          Left = 10
+          Height = 19
+          Top = 8
+          Width = 524
+          Align = alTop
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          Caption = 'Stop the server when I close the game'
+          TabOrder = 0
+        end
+        object DebugCheck: TCheckBox
+          Left = 10
+          Height = 19
+          Top = 35
+          Width = 524
+          Align = alTop
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          Caption = 'Write detailed server logs'
+          TabOrder = 1
+        end
+        object ServerPanel: TPanel
+          Left = 10
+          Height = 25
+          Top = 62
+          Width = 524
+          Align = alTop
+          AutoSize = True
+          BorderSpacing.Left = 10
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 10
+          BorderSpacing.Bottom = 10
+          BevelOuter = bvNone
+          ChildSizing.HorizontalSpacing = 8
+          ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+          ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+          ChildSizing.Layout = cclLeftToRightThenTopToBottom
+          ChildSizing.ControlsPerLine = 3
+          ClientHeight = 25
+          ClientWidth = 524
+          TabOrder = 2
+          object ConfigButton: TButton
+            Left = 0
+            Height = 25
+            Top = 0
+            Width = 177
+            Caption = 'Edit configuration...'
+            TabOrder = 0
+            OnClick = ConfigClick
+          end
+          object ServerButton: TButton
+            Left = 185
+            Height = 25
+            Top = 0
+            Width = 171
+            Caption = 'Open server folder'
+            TabOrder = 1
+            OnClick = ServerClick
+          end
+          object RestoreButton: TButton
+            Left = 364
+            Height = 25
+            Top = 0
+            Width = 160
+            Caption = 'Restore boot.cfg'
+            TabOrder = 2
+            OnClick = RestoreClick
+          end
+        end
+      end
+    end
+    object HelpTab: TTabSheet
+      Caption = 'Help'
+      ClientHeight = 327
+      ClientWidth = 572
+      object VersionPanel: TPanel
+        Left = 12
+        Height = 25
+        Top = 12
+        Width = 548
+        Align = alTop
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 12
+        BorderSpacing.Right = 12
+        BevelOuter = bvNone
+        ClientHeight = 25
+        ClientWidth = 548
+        TabOrder = 2
+        object VersionLabel: TLabel
+          Left = 0
+          Height = 25
+          Top = 0
+          Width = 396
+          Align = alClient
+          BorderSpacing.Right = 12
+          Caption = 'Version'
+          Layout = tlCenter
+          WordWrap = True
+        end
+        object UpdateButton: TButton
+          Left = 408
+          Height = 25
+          Top = 0
+          Width = 140
+          Align = alRight
+          Caption = 'Check for updates'
+          TabOrder = 0
+          OnClick = UpdateClick
+        end
+      end
+      object History: TMemo
+        Left = 12
+        Height = 206
+        Top = 49
+        Width = 548
+        Align = alClient
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 12
+        BorderSpacing.Right = 12
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+      end
+      object LogPanel: TPanel
+        Left = 12
+        Height = 25
+        Top = 265
+        Width = 548
+        Align = alBottom
+        AutoSize = True
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        BevelOuter = bvNone
+        ChildSizing.HorizontalSpacing = 8
+        ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+        ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 4
+        ClientHeight = 25
+        ClientWidth = 548
+        TabOrder = 1
+        object LogsButton: TButton
+          Left = 0
+          Height = 25
+          Top = 0
+          Width = 133
+          Caption = 'Server logs'
+          TabOrder = 0
+          OnClick = LogsClick
+        end
+        object GameLogsButton: TButton
+          Left = 141
+          Height = 25
+          Top = 0
+          Width = 132
+          Caption = 'Game logs'
+          TabOrder = 1
+          OnClick = GameLogsClick
+        end
+        object HelpButton: TButton
+          Left = 281
+          Height = 25
+          Top = 0
+          Width = 139
+          Caption = 'Setup guide'
+          TabOrder = 2
+          OnClick = HelpClick
+        end
+        object ReleasesButton: TButton
+          Left = 428
+          Height = 25
+          Top = 0
+          Width = 120
+          Caption = 'Releases'
+          TabOrder = 3
+          OnClick = ReleasesClick
+        end
+      end
+      object NoticeLabel: TLabel
+        Left = 12
+        Height = 15
+        Top = 300
+        Width = 548
+        Align = alBottom
+        BorderSpacing.Left = 12
+        BorderSpacing.Top = 10
+        BorderSpacing.Right = 12
+        BorderSpacing.Bottom = 12
+        Caption = 'Copyright (c) 2026 Senecovian. MIT License. Not affiliated with the LEGO Group or Darkflame Universe.'
+        WordWrap = True
+      end
+    end
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Height = 23
+    Top = 375
+    Width = 600
+    Panels = <>
+    SizeGrip = False
+  end
+  object UpdateTimer: TTimer
+    Enabled = False
+    Interval = 200
+    OnTimer = UpdateTimerTimer
+    Left = 380
+    Top = 16
+  end
+  object Pulse: TTimer
+    Enabled = False
+    Interval = 200
+    OnTimer = PulseTimer
+    Left = 430
+    Top = 16
+  end
+  object FolderDialog: TSelectDirectoryDialog
+    Title = 'Choose your LEGO Universe folder'
+    Left = 480
+    Top = 16
+  end
+  object LazDark1: TLazDark
+    Left = 540
+    Top = 16
+  end
+end

@@ -1,0 +1,16 @@
+/dist/
+/lib/
+/backup/
+/src/lib/
+/src/backup/
+/src/DarkflameUniverseLauncher
+*.exe
+*.app/
+*.lps
+*.bak
+*.ppu
+*.o
+*.compiled
+*~
+.DS_Store
+Thumbs.db

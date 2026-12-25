@@ -1,0 +1,80 @@
+object ConfigForm: TConfigForm
+  Left = 0
+  Height = 500
+  Top = 0
+  Width = 680
+  Caption = 'Server configuration'
+  ClientHeight = 500
+  ClientWidth = 680
+  Constraints.MinHeight = 360
+  Constraints.MinWidth = 480
+  Position = poOwnerFormCenter
+  OnCloseQuery = FormCloseQuery
+  object Files: TComboBox
+    Height = 23
+    Top = 12
+    Width = 656
+    Align = alTop
+    BorderSpacing.Left = 12
+    BorderSpacing.Top = 12
+    BorderSpacing.Right = 12
+    Style = csDropDownList
+    TabOrder = 0
+    OnChange = FileChanged
+  end
+  object Note: TLabel
+    Height = 15
+    Top = 40
+    Width = 540
+    Align = alTop
+    BorderSpacing.Left = 12
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 12
+    Caption = 'The launcher sets the client path, address, network version, MTU and debug logging itself. Keep SQLite and port 1001.'
+    WordWrap = True
+  end
+  object Contents: TMemo
+    Height = 380
+    Top = 70
+    Width = 656
+    Align = alClient
+    BorderSpacing.Left = 12
+    BorderSpacing.Top = 8
+    BorderSpacing.Right = 12
+    ScrollBars = ssAutoBoth
+    TabOrder = 1
+    WordWrap = False
+    OnChange = ContentsChanged
+  end
+  object Buttons: TPanel
+    Height = 32
+    Top = 460
+    Width = 540
+    Align = alBottom
+    AutoSize = True
+    BorderSpacing.Left = 12
+    BorderSpacing.Top = 10
+    BorderSpacing.Right = 12
+    BorderSpacing.Bottom = 12
+    BevelOuter = bvNone
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    object SaveButton: TButton
+      Height = 32
+      Caption = 'Save changes'
+      TabOrder = 0
+      OnClick = SaveClick
+    end
+    object CloseButton: TButton
+      Height = 32
+      Cancel = True
+      Caption = 'Close'
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end
