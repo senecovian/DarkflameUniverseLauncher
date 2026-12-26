@@ -302,6 +302,7 @@ begin
       RefreshBackups;
     end;
     UpdateControls;
+    Visible := FSession.Phase <> Playing;
     if FClosing and (FSession.Phase = Idle) then Close;
   except
     on E: Exception do HandleFailure(E.Message);

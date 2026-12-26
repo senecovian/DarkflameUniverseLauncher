@@ -11,7 +11,7 @@ Launcher for running LEGO Universe locally using [DarkflameServer](https://githu
 3. Click Play.
 4. Create an account when prompted and use it to log into the game.
 
-Keep the launcher open while playing. By default the server stops when the game closes. Wait for it to finish saving before shutting down.
+By default the server stops when the game closes. Wait for it to finish saving before shutting down.
 
 ## Players
 
