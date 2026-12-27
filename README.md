@@ -1,4 +1,4 @@
-# Darkflame Universe Launcher
+# Darkflame Universe Launcher ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/senecovian/DarkflameUniverseLauncher/total)
 
 Launcher for running LEGO Universe locally using [DarkflameServer](https://github.com/DarkflameUniverse/DarkflameServer). Handles server installation, player accounts and starting the game. Requires a copy of the LEGO Universe client.
 
